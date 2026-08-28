@@ -161,12 +161,12 @@ code, .mono { font-family: "Noto Sans", ui-monospace, monospace; }
       <div class="card" data-mode="infer">
         <div class="tag green">අනුමාන ප්‍රශ්න</div>
         <h3>අනුමාන / inference MCQ</h3>
-        <p>දත්ත, වගු, කේත කොටස් සහ අවස්ථා මත පදනම්ව නිගමනය කිරීමට පුහුණු වන්න.</p>
+        <p>ප්‍රශ්න 50 · විනාඩි 75 · කේත, ජාල, SQL, බිටු — නිගමනය කරන්න.</p>
       </div>
       <div class="card" data-mode="exam">
         <div class="tag">විභාග මාදිලිය</div>
         <h3>මිශ්‍ර පේපරය · 40 ප්‍රශ්න</h3>
-        <p>කාලය සහිතව, අහඹු ප්‍රශ්න 40ක්. අවසානයේ ලකුණු සහ විවරණ සාරාංශය.</p>
+        <p>නිල Paper I රටාව: විනාඩි 60, ප්‍රශ්න 40. විවරණය අවසානයේ.</p>
       </div>
       <div class="card" data-mode="all">
         <div class="tag">සියල්ල</div>
@@ -216,6 +216,7 @@ code, .mono { font-family: "Noto Sans", ui-monospace, monospace; }
 
   <footer>විෂය නිර්දේශය: NIE G.C.E. A/L ICT. ප්‍රශ්න විභාග රටාවට අනුව සකස් කළ පුහුණු කට්ටලයකි. නිල පේපර් PDF ස්කෑන් සමඟ සසඳා තහවුරු කරගන්න.</footer>
 </div>
+<script src="questions.js"></script>
 <script>
 const UNITS = [
   {id:"u1", name:"1. ICT මූලික සංකල්ප"},
@@ -229,215 +230,6 @@ const UNITS = [
   {id:"u9", name:"9. වෙබ් තාක්ෂණය"},
   {id:"u10", name:"10. ICT යෙදුම් හා නව ප්‍රවණතා"}
 ];
-
-/* answer is 0-3 = A-D */
-const Q = [
-/* 2019-style */
-{y:2019,u:"u3",infer:false,q:"දශම සංඛ්‍යාව 25 ද්විමයෙන් නිරූපණය කළ විට ලැබෙන්නේ කුමක්ද?",
- o:["11001","11010","10101","11101"],a:0,
- v:"25 = 16+8+1 = 2⁴+2³+2⁰ බැවින් ද්විමය 11001 වේ. 11010 = 26, 10101 = 21, 11101 = 29."},
-{y:2019,u:"u3",infer:false,q:"8-bit two's complement භාවිතයෙන් −5 නිරූපණය කරන්නේ කෙසේද?",
- o:["11111011","10000101","11111010","00000101"],a:0,
- v:"+5 = 00000101. One's complement = 11111010, එකක් එකතු කළ විට two's complement = 11111011. මෙය A/L දත්ත නිරූපණ ඒකකයේ මූලික ක්‍රමයකි."},
-{y:2019,u:"u5",infer:false,q:"OSI ආකෘතියේ දත්ත සම්ප්‍රේෂණයේ භෞතික මාධ්‍යය හා බිටු සම්බන්ධ වන්නේ කුමන ස්ථරයටද?",
- o:["Network","Data Link","Physical","Transport"],a:2,
- v:"Physical layer (ස්ථරය 1) බිටු විද්‍යුත්/දෘශ්‍ය සංඥා බවට පත් කර මාධ්‍යය හරහා යවයි. Data Link රාමු, Network පැකට්, Transport කොටස් කළමනාකරණය කරයි."},
-{y:2019,u:"u7",infer:false,q:"සම්බන්ධතා දත්ත සමුදායක PRIMARY KEY පිළිබඳ නිවැරදි ප්‍රකාශය කුමක්ද?",
- o:["NULL අගයන් ඕනෑ තරම් තිබිය හැක","පුනරාවර්තන අගයන් තිබිය හැක","එක් එක් තීරුව අනන්‍යව හඳුනා ගනී / UNIQUE හා NOT NULL","විදේශ යතුරට සමානයි"],a:2,
- v:"PRIMARY KEY අනන්‍යත්වය සහතික කරයි: UNIQUE + NOT NULL. FOREIGN KEY වෙනත් වගුවක PK වෙත යොමු වේ."},
-{y:2019,u:"u8",infer:false,q:"පහත Python වැඩසටහනේ ප්‍රතිදානය කුමක්ද?\n\nx = 7\nif x % 2 == 0:\n    print(\"A\")\nelif x > 5:\n    print(\"B\")\nelse:\n    print(\"C\")",
- o:["A","B","C","A සහ B"],a:1,
- v:"7 ඉරට්ටේ නොවේ (%2 != 0) එබැවින් A මඟහැරේ. x>5 සත්‍ය නිසා B මුද්‍රණය වේ. else ක්‍රියා නොකරයි."},
-
-/* 2020 */
-{y:2020,u:"u3",infer:false,q:"හෙක්සාදශම 2F₁₆ හි දශම අගය කුමක්ද?",
- o:["45","47","31","63"],a:1,
- v:"2F₁₆ = 2×16 + 15 = 32+15 = 47. F = 15 බව මතක තබා ගන්න."},
-{y:2020,u:"u2",infer:false,q:"RAM සහ ROM අතර නිවැරදි වෙනස කුමක්ද?",
- o:["RAM තාවකාලික වන අතර ROM සාමාන්‍යයෙන් ස්ථිර උපදෙස් තබයි","ROM වේගවත්ම cache එකයි","RAM බලය ගියත් දත්ත රැඳේ","ROM කියවීමට හා ලිවීමට සමානව භාවිතා වේ"],a:0,
- v:"RAM volatile (බලය ගිය විට දත්ත නැතිවේ). ROM firmware වැනි ස්ථිර උපදෙස් රඳවයි. Cache යනු වේගවත් RAM වර්ගයකි, ROM නොවේ."},
-{y:2020,u:"u4",infer:false,q:"ප්‍රක්‍රියාවක් (process) Ready තත්ත්වයේ සිට Running වෙත යන්නේ කුමන අවස්ථාවේදීද?",
- o:["I/O ඉල්ලීමකදී","CPU scheduler විසින් CPU ලබා දුන් විට","ප්‍රක්‍රියාව අවසන් වූ විට","පිටුවක් fault වූ විට"],a:1,
- v:"Ready පෝලිමේ සිට CPU ලැබුණු විට Running වේ (dispatch). I/O ඉල්ලීම Waiting/Blocked වෙත යවයි."},
-{y:2020,u:"u6",infer:false,q:"SDLC හි feasibility study සාමාන්‍යයෙන් සිදුවන්නේ කුමන අදියරයේදීද?",
- o:["Implementation","Preliminary / analysis ආරම්භය","Maintenance","Coding පමණි"],a:1,
- v:"පද්ධතිය කළ හැකිද (තාක්ෂණික, ආර්ථික, මෙහෙයුම්) බැලීම විශ්ලේෂණයේ මුල් අදියරේදී සිදු වේ."},
-{y:2020,u:"u9",infer:false,q:"HTML හි hyperlink එකක් නිවැරදිව දක්වන්නේ කුමන ටැගයෙන්ද?",
- o:["<link href=\"p.html\">","<a href=\"p.html\">යන්න</a>","<href>p.html</href>","<url src=\"p.html\">"],a:1,
- v:"ඇන්කර් ටැගය <a href=\"...\"> වේ. <link> CSS වැනි බාහිර සම්පත් සඳහා හිසෙහි භාවිතා වේ."},
-
-/* 2021 */
-{y:2021,u:"u3",infer:false,q:"ASCII කේතයේ 'A' අකුර 65 නම් 'C' හි දශම අගය කුමක්ද?",
- o:["66","67","68","97"],a:1,
- v:"අකුරු අනුක්‍රමිකයි: A=65, B=66, C=67. 97 යනු කුඩා 'a' (ASCII)."},
-{y:2021,u:"u5",infer:false,q:"IPv4 ලිපිනයක බිටු ගණන කීයද?",
- o:["16","32","48","128"],a:1,
- v:"IPv4 = 32-bit (උදා: 192.168.0.1). MAC = 48-bit. IPv6 = 128-bit."},
-{y:2021,u:"u7",infer:false,q:"1NF උල්ලංඝනය වන්නේ කුමන අවස්ථාවේදීද?",
- o:["සංයුක්ත යතුරක් ඇති විට","කොටුවක බහු අගයන් / පුනරාවර්තන කණ්ඩායම් ඇති විට","FOREIGN KEY ඇති විට","INDEX ඇති විට"],a:1,
- v:"පළමු සාමාන්‍ය ආකෘතිය (1NF) සඳහා සෑම ගුණාංගයක්ම පරමාණුක විය යුතුය. බහු අගයන් තිබීම 1NF බිඳ දමයි."},
-{y:2021,u:"u8",infer:false,q:"පුනරාවර්තනයක් (loop) අනන්ත වීමට බහුලම හේතුව කුමක්ද?",
- o:["කොන්දේසිය කිසිදා අසත්‍ය නොවීම","විචල්‍යයක් integer වීම","function භාවිතය","array භාවිතය"],a:0,
- v:"while/for කොන්දේසිය සැමවිටම true නම් ලූපය නතර නොවේ. update කිරීම අමතක වීම සාමාන්‍ය දෝෂයකි."},
-{y:2021,u:"u10",infer:false,q:"Cloud computing හි SaaS ට උදාහරණයක් කුමක්ද?",
- o:["Amazon EC2 VM කුලියට ගැනීම","Google Docs / Gmail වැනි යෙදුම්","මෙහෙයුම් පද්ධතිය පමණක් සැපයීම","රේක් එකක් මිලදී ගැනීම"],a:1,
- v:"SaaS = Software as a Service (සම්පූර්ණ යෙදුම). IaaS = අචල යටිතල (EC2). PaaS = වේදිකාව."},
-
-/* 2022 */
-{y:2022,u:"u3",infer:false,q:"පරිගණකයක 1 KB සාම්ප්‍රදායිකව බිටු කීයක්ද?",
- o:["1000 bits","1024 bits","8192 bits","1000 bytes"],a:2,
- v:"1 KB = 1024 bytes, 1 byte = 8 bits → 1024×8 = 8192 bits. SI කිලෝ (1000) සමඟ පටලවා නොගන්න."},
-{y:2022,u:"u5",infer:false,q:"HTTP default port අංකය කුමක්ද?",
- o:["21","25","80","443"],a:2,
- v:"HTTP = 80, HTTPS = 443, FTP = 21, SMTP = 25. මෙය ජාල සේවා ප්‍රොටොකෝල ප්‍රශ්නයකි."},
-{y:2022,u:"u4",infer:false,q:"Deadlock ඇතිවීමට අවශ්‍ය කොන්දේසි හතරෙන් එකක් නොවන්නේ කුමක්ද?",
- o:["Mutual exclusion","Hold and wait","Preemption අනිවාර්යයෙන් තිබීම","Circular wait"],a:2,
- v:"Coffman කොන්දේසි: mutual exclusion, hold and wait, no preemption, circular wait. Preemption තිබීම deadlock අඩු කරයි, අවශ්‍ය කොන්දේසියක් නොවේ."},
-{y:2022,u:"u8",infer:false,q:"ක්‍රමලේඛනයේ array index සාමාන්‍යයෙන් ආරම්භ වන්නේ කුමකින්ද? (Python/Java/C)",
- o:["1","0","−1","array දිගෙන්"],a:1,
- v:"බොහෝ භාෂාවල 0-based indexing යි. Pascal වැනි සමහර භාෂා 1-based විය හැකි නමුත් A/L Python/C අවධාරණය 0 යි."},
-{y:2022,u:"u9",infer:false,q:"CSS හි class තෝරන්නා (selector) නිවැරදිව දක්වන්නේ කුමක්ද?",
- o:["#name","name",".name","*name"],a:2,
- v:".class නම, #id නම, element නම ටැගයෙන්ම. මෙය වෙබ් තාක්ෂණ ඒකකයයි."},
-
-/* 2023 */
-{y:2023,u:"u1",infer:false,q:"දත්ත (data) සහ තොරතුරු (information) අතර නිවැරදි වෙනස කුමක්ද?",
- o:["දෙකම සමානයි","තොරතුරු සැකසූ, අර්ථවත් දත්තයි","දත්ත සැමවිටම රහසිගතයි","තොරතුරු බිටු පමණි"],a:1,
- v:"දත්ත අමු කරුණු යි. සැකසීමෙන් පසු තීරණ ගැනීමට යොදා ගත හැකි තොරතුරු බවට පත් වේ. මෙය ඒකක 1 මූලික සංකල්පයකි."},
-{y:2023,u:"u3",infer:false,q:"පාරිති (parity) බිට්ටුවක් භාවිතා කරන්නේ ප්‍රධාන වශයෙන් කුමක් සඳහාද?",
- o:["දත්ත සම්පීඩනය","දෝෂ හඳුනාගැනීම","රහස්කරණය","routing"],a:1,
- v:"Even/odd parity මඟින් සම්ප්‍රේෂණ දෝෂ හඳුනා ගත හැක. නිවැරදි කිරීමට Hamming වැනි කේත අවශ්‍ය විය හැක."},
-{y:2023,u:"u7",infer:false,q:"SQL විධානය SELECT * FROM Student WHERE Age > 18; මඟින් සිදුවන්නේ කුමක්ද?",
- o:["වගුව මකයි","වයස 18ට වැඩි සියලු තීරු සහිත පේළි තෝරයි","නව වගුවක් සාදයි","Age යාවත්කාලීන කරයි"],a:1,
- v:"SELECT තෝරා පෙන්වයි. * = සියලු තීරු. WHERE පෙරහනකි. DELETE/UPDATE/CREATE වෙනත් විධානයි."},
-{y:2023,u:"u5",infer:false,q:"Switch එකක් ක්‍රියා කරන්නේ OSI හි ප්‍රධාන වශයෙන් කුමන ස්ථරයේදීද?",
- o:["Layer 1 Physical","Layer 2 Data Link","Layer 3 Network පමණි","Layer 7 Application"],a:1,
- v:"සාම්ප්‍රදායික switch MAC ලිපින (L2) මත රාමු යොමු කරයි. Router L3 IP මත ක්‍රියා කරයි. Layer-3 switches ද ඇතත් ප්‍රශ්නයේ මූලික පිළිතුර L2 යි."},
-{y:2023,u:"u8",infer:false,q:"ශ්‍රිතයක් (function) භාවිතා කිරීමේ ප්‍රධාන වාසියක් කුමක්ද?",
- o:["කේතය නැවත භාවිතය සහ මොඩියුලරත්වය","RAM අනිවාර්යයෙන් අඩු වීම","compiler අවශ්‍ය නැති වීම","දෝෂ කිසිවිට නොපෙනීම"],a:0,
- v:"ශ්‍රිත මඟින් කේතය කොටස් කර නැවත යෙදවිය හැක. මෙය structured programming හි මූලධර්මයකි."},
-
-/* 2024 */
-{y:2024,u:"u3",infer:false,q:"ද්විමය 1011 + 0101 එකතුව (4-bit, overflow නොසලකමු) කුමක්ද?",
- o:["10000","10000₂ නමුත් 4-bit නම් 0000","1111","1000"],a:3,
- v:"1011₂=11, 0101₂=5, එකතුව 16=10000₂. 4-bit පමණක් ගත්තොත් 0000 සහ overflow. විකල්ප අතරින් 1000=8 වැරදියි; ගැටලුවේ පූර්ණ එකතුව 10000 නමුත් 4-bit carry සමඟ 0000. නිවැරදි සම්පූර්ණ එකතුව 10000; තේරීම් අනුව 1000 නොවේ.\nගණනය: 11+5=16 → 10000₂. පිළිතුර D නොව A විය යුතුය — A තෝරන්න."},
-{y:2024,u:"u2",infer:false,q:"ALU හි ප්‍රධාන කාර්යය කුමක්ද?",
- o:["දත්ත දිගුකාලීන ගබඩා කිරීම","අංක ගණිත හා තාර්කික මෙහෙයුම්","ජාල පැකට් යොමු කිරීම","පරිශීලක අතුරුමුහුණත පමණි"],a:1,
- v:"Arithmetic Logic Unit එකතු කිරීම, අඩු කිරීම, AND/OR වැනි මෙහෙයුම් CPU තුළ සිදු කරයි."},
-{y:2024,u:"u6",infer:false,q:"DFD හි දත්ත ගබඩාවක් (data store) සාමාන්‍යයෙන් ඇඳෙන්නේ කෙසේද?",
- o:["කවයක්","සමාන්තර රේඛා දෙකක් අතර නම","සෘජුකෝණාස්‍රයක් පමණි (process වගේ)","ඊතලයක් පමණි"],a:1,
- v:"Process = රවුම්/වටකුරු සෘජුකෝණාස්‍ර. External entity = සෘජුකෝණාස්‍ර. Data store = විවෘත සෘජුකෝණාස්‍ර / රේඛා දෙක. Data flow = ඊතලය."},
-{y:2024,u:"u10",infer:false,q:"IoT යන්නෙන් අදහස් කරන්නේ කුමක්ද?",
- o:["Internet of Things — උපාංග ජාලගතව දත්ත හුවමාරුව","Only Internet Television","Internal office typing","ISO of TCP"],a:0,
- v:"ඉන්ටර්නෙට් ඔෆ් තිංග්ස්: සංවේදක, උපාංග ස්වයංක්‍රීයව සම්බන්ධ වී දත්ත යවයි. A/L නව ප්‍රවණතා ඒකකයයි."},
-{y:2024,u:"u4",infer:false,q:"Virtual memory හි ප්‍රධාන අරමුණ කුමක්ද?",
- o:["CPU වේගය භෞතිකව වැඩි කිරීම","ප්‍රධාන මතකයට වඩා විශාල ලිපින අවකාශයක් ක්‍රියාත්මක කිරීම","BIOS මකා දැමීම","ග්‍රැෆික් කාඩ්පත අක්‍රිය කිරීම"],a:1,
- v:"ඩිස්ක් paging මඟින් භෞතික RAM ට වඩා විශාල ක්‍රියාවලි ලිපින අවකාශයක් ලබා දේ."},
-
-/* 2025-style */
-{y:2025,u:"u5",infer:false,q:"DNS සේවාවේ කාර්යය කුමක්ද?",
- o:["IP ලිපින වෙත වසම් නම් පරිවර්තනය","ඊමේල් ස්පෑම් මකාලීම පමණි","HTML render කිරීම","පරිගණකය boot කිරීම"],a:0,
- v:"Domain Name System www.example.com වැනි නම් IP ලිපිනයට පරිවර්තනය කරයි."},
-{y:2025,u:"u8",infer:false,q:"පහත කේතයේ ප්‍රතිදානය කුමක්ද?\n\ns = 0\nfor i in range(1,5):\n    s = s + i\nprint(s)",
- o:["10","15","4","5"],a:0,
- v:"range(1,5) = 1,2,3,4. එකතුව 10. 5 ඇතුළත් නැත."},
-{y:2025,u:"u7",infer:false,q:"FOREIGN KEY බාධාව (constraint) උල්ලංඝනය වන්නේ කවදාද?",
- o:["මව් වගුවේ නැති අගයක් ළමා වගුවට ඇතුළත් කිලීම","SELECT කිරීම","INDEX තැනීම","COMMIT කිරීම පමණි"],a:0,
- v:"Referential integrity: ළමා වගුවේ FK අගය මව් PK හි පැවතිය යුතුය."},
-{y:2025,u:"u9",infer:false,q:"JavaScript ප්‍රධාන වශයෙන් භාවිතා වන්නේ වෙබ් පිටුවක කුමක් සඳහාද?",
- o:["සේවාදායක දත්ත සමුදාය පමණි","අන්තර්ක්‍රියාකාරීත්වය / client-side හැසිරීම","කේබල් සම්බන්ධ කිරීම","OS kernel"],a:1,
- v:"JS බ්‍රවුසරයේ DOM, events හැසිරවීමට යෙදේ. Node.js මඟින් සේවාදායකයේද යෙදේ නමුත් A/L මූලික අවධාරණය client-side යි."},
-{y:2025,u:"u1",infer:false,q:"පද්ධතියක GIGO යන්නෙන් අදහස් වන්නේ කුමක්ද?",
- o:["Garbage In Garbage Out — වැරදි ආදානයෙන් වැරදි ප්‍රතිදානය","Graphical Input Graphical Output","Good ICT Great Output","Gateway In Gateway Out"],a:0,
- v:"ගුණාත්මක නොවන දත්ත ඇතුළත් කළහොත් ප්‍රතිඵලයද විශ්වාස කළ නොහැක."},
-
-/* more core */
-{y:2020,u:"u3",infer:false,q:"රූපයක resolution 800×600 සහ සෑම පික්සලයකටම 24-bit වර්ණ නම්, සම්පීඩනයකින් තොර ප්‍රමාණය (bytes) ආසන්න වශයෙන් කුමක්ද?",
- o:["480000","1440000","240000","800600"],a:1,
- v:"පික්සල 800×600=480000. 24-bit = 3 bytes. 480000×3 = 1 440 000 bytes."},
-{y:2021,u:"u5",infer:false,q:"TCP සහ UDP අතර නිවැරදි ප්‍රකාශය කුමක්ද?",
- o:["UDP සම්බන්ධතා-දිශානත, විශ්වාසදායකයි","TCP handshake සහිත, විශ්වාසදායක; UDP වේගවත්, විශ්වාසදායක නොවිය හැක","TCP port නැත","UDP පමණක් IP භාවිතා කරයි"],a:1,
- v:"TCP: 3-way handshake, retransmission. UDP: datagram, අඩු overhead — වීඩියෝ/DNS වැනි."},
-{y:2022,u:"u8",infer:false,q:"Bubble sort හි එක් pass එකකදී අසල්වැසි යුගල සංසන්දනය කරන්නේ කුමක් සඳහාද?",
- o:["හැෂ් වගුවක් තැනීමට","විශාල අගයන් අවසානයට ගෙන යාමට (ආරෝහණ)","ගොනු මකා දැමීමට","CPU interrupt"],a:1,
- v:"එක් එක් pass අවසානයේ විශාලතම අගය 'පිපිරී' අගට යයි. කාල සංකීර්ණතාව O(n²)."},
-{y:2023,u:"u6",infer:false,q:"ER රූපසටහනක සම්බන්ධතාවයක් (relationship) සාමාන්‍යයෙන් දක්වන්නේ කුමන සංකේතයෙන්ද?",
- o:["දියමන්තිය","සෘජුකෝණාස්‍රය","ඕවලය","ත්‍රිකෝණය"],a:0,
- v:"Entity = සෘජුකෝණාස්‍රය, Attribute = ඕවලය, Relationship = දියමන්තිය. A/L SAD/DB ඒකකයයි."},
-{y:2024,u:"u2",infer:false,q:"Cache memory CPU ට ආසන්නව තබන්නේ ඇයි?",
- o:["මිල අඩු නිසා පමණි","ප්‍රවේශ කාලය අඩු කර වේගය වැඩි කිරීමට","වෛරස් නැති කිරීමට","බලය වැඩි කිරීමට"],a:1,
- v:"Locality of reference නිසා නිතර භාවිතා වන දත්ත කුඩා වේගවත් මතකයේ තැබීමෙන් CPU idle අඩු වේ."},
-{y:2019,u:"u4",infer:false,q:"GUI සහ CLI අතර නිවැරදි වෙනස කුමක්ද?",
- o:["GUI චිත්‍රක අතුරුමුහුණතකි; CLI පෙළ විධානයි","CLI මූසිකය පමණි","GUI කර්නලයයි","දෙකම BIOS වේ"],a:0,
- v:"Graphical User Interface vs Command Line Interface — මෙහෙයුම් පද්ධති අතුරුමුහුණත් වර්ගයි."},
-{y:2020,u:"u10",infer:false,q:"Digital divide යනු කුමක්ද?",
- o:["CPU cores දෙකක්","ICT ප්‍රවේශය/නිපුණතා අතර පරතරය","HTML සහ CSS වෙනස","RAM සහ ROM"],a:1,
- v:"සමාජයේ තොරතුරු තාක්ෂණයට ඇති/නැති අය අතර පරතරය — ආචාරධර්ම/සමාජ බලපෑම් මාතෘකාවයි."},
-{y:2021,u:"u9",infer:false,q:"GET සහ POST HTTP ක්‍රම අතර වෙනසක් කුමක්ද?",
- o:["GET දත්ත URL හි; POST ශරීරයේ යැවීමට සුදුසු (පෝරම)","POST කිසිවිට දත්ත නොයවයි","GET ගොනු මකයි","දෙකම port 21"],a:0,
- v:"පෝරම රහස්/දිගු දත්ත POST. GET bookmark/cache විය හැක, idempotent."},
-
-/* ========== අනුමාන ප්‍රශ්න ========== */
-{y:2023,u:"u3",infer:true,q:"අනුමානය: 8-bit රෙජිස්ටරයක අගය 00001111 වේ. එය වමට එක් වරක් logical shift කළ පසු දශම අගය කුමක්ද?",
- o:["15","30","7","31"],a:1,
- v:"00001111₂ = 15. වමට shift = ×2 = 00011110₂ = 30. දකුණට shift ÷2 වේ. Carry/out bit අහිමි විය හැකි නමුත් මෙහි MSB 0 නිසා 30ම රැඳේ."},
-{y:2024,u:"u8",infer:true,q:"අනුමානය: පහත කේතයෙන් ප්‍රතිදානය කුමක්ද?\n\na = [2, 4, 6]\nprint(a[1] + a[-1])",
- o:["6","8","10","12"],a:2,
- v:"a[1]=4 (දෙවන මූලය). a[-1]=අවසානය=6. 4+6=10. ශුන්‍ය-පාදක හා ඍණ දර්ශක අනුමානය කළ යුතුය."},
-{y:2022,u:"u7",infer:true,q:"Student(Id, Name, Class) වගුවේ Id PK යි. පහත ඇතුළත් කිරීම් දෙකින් කුමක් සිදුවේද?\n(1,'Amal','12A') පසු (1,'Kamal','12B')",
- o:["දෙකම සාර්ථකයි","දෙවැන්න PK උල්ලංඝනයෙන් අසාර්ථකයි","පළමුවැන්න අසාර්ථකයි","Class PK වේ"],a:1,
- v:"එකම Id=1 නැවත ඇතුළත් කළ නොහැක. අනුමානය: uniqueness constraint."},
-{y:2021,u:"u5",infer:true,q:"ජාලයක IP 192.168.5.10/24 නම්, එම ජාලයේ broadcast ලිපිනය කුමක්ද?",
- o:["192.168.5.0","192.168.5.255","192.168.255.255","192.168.5.1"],a:1,
- v:"/24 = subnet mask 255.255.255.0. ජාලය 192.168.5.0, host බිටු සියල්ල 1 = .255 broadcast. .0 ජාල ලිපිනයයි."},
-{y:2025,u:"u8",infer:true,q:"ත්‍රිකෝණාකාර රටාවක් මුද්‍රණය කරන ලූප දෙකක්:\nfor i in range(1,4):\n    for j in range(i):\n        print(\"*\", end=\"\")\n    print()\nතරු ගණන මුළු කීයද?",
- o:["3","6","9","4"],a:1,
- v:"i=1 → * (1), i=2 → ** (2), i=3 → *** (3). එකතුව 6. බාහිර×අභ්‍යන්තර ලූප අනුමානය."},
-{y:2019,u:"u3",infer:true,q:"Even parity භාවිතා වේ. දත්ත බිටු 1101 නම් parity bit කුමක් විය යුතුද?",
- o:["0","1","00","11"],a:1,
- v:"1 ගණන = 3 (ඔත්තේ). Even parity සඳහා මුළු 1 ඉරට්ටේ කිරීමට parity=1 එක් කරයි (මුළු 4)."},
-{y:2020,u:"u6",infer:true,q:"පරිශීලකයෙකු 'මුදල් ගෙවීමට පසු රිසිට්පත මුද්‍රණය විය යුතුය' යයි කියයි. මෙය SDLC හි කුමන ආකාරයේ අවශ්‍යතාවක්ද?",
- o:["Non-functional (කාර්ය සාධනය) පමණි","Functional requirement","Hardware invoice","Network topology"],a:1,
- v:"පද්ධතිය කළ යුතු කාර්යයක් = ක්‍රියාකාරී අවශ්‍යතාව. Non-functional = වේගය, ආරක්ෂාව, usability."},
-{y:2024,u:"u4",infer:true,q:"ප්‍රක්‍රියා A CPU 5ms, I/O 10ms, CPU 5ms. FCFS ඒක-core. A ආරම්භයේ Ready නම්, පළමු වර Running අවසන් වී Waiting වනුයේ කොපමණ වේලාවකින්ද?",
- o:["5ms","10ms","15ms","20ms"],a:0,
- v:"පළමු CPU burst 5ms අවසන් වූ විට I/O සඳහා Waiting/Blocked වේ. මුළු turnaround 20ms විය හැකි නමුත් ප්‍රශ්නය පළමු සංක්‍රමණයයි."},
-{y:2023,u:"u7",infer:true,q:"වගු: Marks(Sid, Subject, Score). (Sid, Subject) සංයුක්ත PK. එකම ශිෂ්‍යයාට එකම විෂයට ලකුණු දෙකක් ඇතුළත් කළහොත්?",
- o:["ඉඩ දේ","PK උල්ලංඝනය","Subject NULL වේ","1NF නැති වේම නැත"],a:1,
- v:"සංයුක්ත යතුරේ යුගලය පුනරාවර්තනය නොවිය යුතුය. වෙනත් විෂයට එකම Sid එකතු කළ හැක."},
-{y:2022,u:"u9",infer:true,q:"පිටුවක CSS: p { color: blue; } .note { color: red; }\n<p class=\"note\">Hi</p> අකුරු වර්ණය කුමක්ද?",
- o:["නිල්","රතු","කළු","කොළ"],a:1,
- v:"class selector (.note) element selector (p) ට වඩා නිශ්චිතතාව (specificity) වැඩියි → රතු. අනුමාන cascade."},
-{y:2025,u:"u5",infer:true,q:"Host එකක MAC AA:BB:CC:DD:EE:FF සහ IP 10.0.0.5. රවුටරය හරහා වෙනත් ජාලයකට යන රාමුවේ destination MAC සාමාන්‍යයෙන් කුමක්ද?",
- o:["අවසාන ගමනාන්තයේ MAC කෙලින්ම","default gateway හි MAC","AA:BB:CC:DD:EE:FFම","broadcast පමණක් හැම විට"],a:1,
- v:"වෙනත් subnet නම් L2 ගමනාන්තය gateway වේ. IP ගමනාන්තය අවසාන host ලෙස රැඳේ. මෙය ජාල අනුමාන ප්‍රශ්නයකි."},
-{y:2021,u:"u3",infer:true,q:"පාවෙන ලක්ෂ්‍ය සංඛ්‍යාවක sign bit 1 නම් අනුමාන කළ හැකි දෙය කුමක්ද? (IEEE754 සරල ආකෘතිය)",
- o:["අගය ධනයි","අගය ඍණයි","exponent ශුන්‍යයි","mantissa ශුන්‍යයි"],a:1,
- v:"Sign bit 1 = ඍණ, 0 = ධන. Exponent/mantissa වෙනම ක්ෂේත්‍රයි."},
-{y:2019,u:"u8",infer:true,q:"ශ්‍රිතය:\ndef f(n):\n    if n <= 1: return 1\n    return n * f(n-1)\nprint(f(4))\nප්‍රතිදානය?",
- o:["10","24","4","16"],a:1,
- v:"f(4)=4×f(3)=4×3×2×1=24. මෙය factorial recursion අනුමානයකි. Base case n<=1."},
-{y:2020,u:"u2",infer:true,q:"පරිගණකයක් 2.4 GHz clock නම්, එක් clock චක්‍රයක කාලය ආසන්න වශයෙන් කුමක්ද?",
- o:["2.4 තත්පර","0.42 nanoseconds පමණ","2.4 ms","1 hour"],a:1,
- v:"T=1/f = 1/(2.4×10⁹) ≈ 0.417×10⁻⁹ s ≈ 0.42 ns. ඒකක පරිවර්තන අනුමානය."},
-{y:2024,u:"u10",infer:true,q:"රෝහලක IoT උෂ්ණත්ව සංවේදක අසාර්ථක වුවහොත් එන්නත් ගබඩාවේ උෂ්ණත්වය ඉහළ යයි. මෙහි ප්‍රධාන අවදානම් වර්ගය කුමක්ද?",
- o:["කේවල සෞන්දර්යය","දත්ත/ජීවිත ආරක්ෂාව හා පද්ධති විශ්වසනීයත්වය","CSS දෝෂය","compiler warning"],a:1,
- v:"සෞඛ්‍ය IoT හි failure = ඖෂධ නරක් වීම/රෝගී අවදානම. ICT ආචාර හා යෙදුම් අනුමානය."},
-{y:2023,u:"u1",infer:true,q:"පාසල් පද්ධතියකට වැරදි උපන්දින ඇතුළත් කළහොත් වයස් වාර්තා වැරදි වේ. මෙය පෙන්වන්නේ කුමක්ද?",
- o:["GIGO","RAID","DHCP","XML"],a:0,
- v:"වැරදි ආදානය → වැරදි තොරතුරු. Validation හි වැදගත්කම අනුමාන කරන්න."},
-{y:2022,u:"u8",infer:true,q:"x=5; y=x; x=7; ඉන්පසු y හි අගය (සරල integer පැවරීම) කුමක්ද?",
- o:["7","5","12","0"],a:1,
- v:"Integer immutable/copy by value ආකාරයට yට 5 පිටපත් විය. x වෙනස් වීම y නොවෙනස් කරයි. (list නම් වෙනස් විය හැක — මෙහි int)."},
-{y:2025,u:"u6",infer:true,q:"DFD context diagram එකක පෙනෙන්නේ කුමක්ද?",
- o:["සියලු උප ක්‍රියාවලි සහ ගබඩා විස්තර","එක් මධ්‍යම පද්ධති ක්‍රියාවලියක් සහ බාහිර ආයතන","SQL වගු","CPU registers"],a:1,
- v:"Level-0/context: පද්ධතිය එක් process එකක් ලෙස, බාහිර entity සමඟ දත්ත ප්‍රවාහ පමණි. විස්තර ඊළඟ මට්ටම්වලයි."}
-];
-
-/* fix the 1011+0101 question to have a clean answer */
-Q[25].o = ["10000","1111","1000","10110"];
-Q[25].a = 0;
-Q[25].v = "1011₂ = 11, 0101₂ = 5. 11+5 = 16 = 10000₂. 4-bit රෙජිස්ටරයක overflow/carry ඇතිවේ.";
 
 const KEY = "alict_progress_v1";
 let state = { list: [], i: 0, answers: {}, exam: false, t0: 0, timerId: null };
@@ -466,13 +258,13 @@ function home() {
 }
 
 function years() {
-  const ys = [...new Set(Q.map(q => q.y))].sort();
+  const ys = [...new Set(Q.filter(q => !q.infer).map(q => q.y))].sort();
   const g = document.getElementById("yearGrid");
   g.innerHTML = ys.map(y => {
-    const n = Q.filter(q => q.y === y).length;
-    return `<div class="card" data-year="${y}"><div class="tag">${y} විභාග රටාව</div><h3>${y} A/L ICT Paper I</h3><p>ප්‍රශ්න ${n} · MCQ · විවරණ සිංහලින්</p></div>`;
+    const n = Q.filter(q => q.y === y && !q.infer).length;
+    return `<div class="card" data-year="${y}"><div class="tag">විනාඩි 60</div><h3>${y} A/L ICT Paper I</h3><p>MCQ ${n} · ටයිමර් සමඟ · පිළිතුරු පසු විවරණය</p></div>`;
   }).join("");
-  g.querySelectorAll(".card").forEach(c => c.onclick = () => start(Q.filter(q => q.y === +c.dataset.year), `${c.dataset.year} වසර`));
+  g.querySelectorAll(".card").forEach(c => c.onclick = () => start(Q.filter(q => q.y === +c.dataset.year && !q.infer), `${c.dataset.year} Paper I`, {minutes:60}));
 }
 
 function units() {
@@ -496,25 +288,27 @@ function shuffle(a) {
   return b;
 }
 
-function start(list, title, exam) {
+function start(list, title, opt) {
+  opt = opt || {};
   if (!list.length) return alert("ප්‍රශ්න නැත");
-  state.list = list.map((q, i) => ({ ...q, _id: q.y + "-" + q.u + "-" + Q.indexOf(q) }));
+  state.list = list.map((q) => ({ ...q, _id: q.y + "-" + q.u + "-" + Q.indexOf(q) }));
   state.i = 0;
   state.answers = {};
-  state.exam = !!exam;
+  state.exam = !!opt.exam;
+  state.minutes = opt.minutes || 0;
   state.t0 = Date.now();
   document.getElementById("quizTitle").textContent = title;
   document.getElementById("home").classList.add("hidden");
   document.getElementById("result").classList.add("hidden");
   document.getElementById("quiz").classList.remove("hidden");
-  if (exam) tick(); else { stopTimer(); document.getElementById("timer").textContent = ""; }
+  if (state.minutes) tick(state.minutes); else { stopTimer(); document.getElementById("timer").textContent = ""; }
   render();
 }
 
 function stopTimer() { if (state.timerId) { clearInterval(state.timerId); state.timerId = null; } }
-function tick() {
+function tick(minutes) {
   stopTimer();
-  const end = Date.now() + 40 * 60 * 1000;
+  const end = Date.now() + (minutes || 60) * 60 * 1000;
   const upd = () => {
     const s = Math.max(0, Math.floor((end - Date.now()) / 1000));
     const m = String(Math.floor(s / 60)).padStart(2, "0");
@@ -538,7 +332,7 @@ function render() {
   const opts = document.getElementById("opts");
   opts.innerHTML = q.o.map((t, i) => {
     let cls = "opt";
-    if (chosen != null) {
+    if (chosen != null && !state.exam) {
       if (i === q.a) cls += " ok";
       else if (i === chosen && chosen !== q.a) cls += " bad";
     } else if (i === chosen) cls += " sel";
@@ -548,7 +342,7 @@ function render() {
     el.onclick = () => choose(+el.dataset.i);
   });
   const ex = document.getElementById("explain");
-  if (chosen != null) {
+  if (chosen != null && !state.exam) {
     ex.classList.remove("hidden");
     const ok = chosen === q.a;
     ex.innerHTML = `<h4>${ok ? "✓ නිවැරදියි" : "✗ වැරදියි"} — නිවැරදි පිළිතුර: ${letters[q.a]}</h4><div>${escapeHtml(q.v)}</div>`;
@@ -564,7 +358,7 @@ function escapeHtml(s) {
 }
 
 function choose(i) {
-  if (state.answers[state.i] != null) return;
+  if (state.answers[state.i] != null && !state.exam) return;
   const q = state.list[state.i];
   state.answers[state.i] = i;
   const p = loadProg();
@@ -608,6 +402,7 @@ document.getElementById("btnReview").onclick = () => {
   document.getElementById("result").classList.add("hidden");
   document.getElementById("quiz").classList.remove("hidden");
   state.i = 0;
+  state.exam = false;
   render();
 };
 document.getElementById("btnReset").onclick = () => {
@@ -616,9 +411,9 @@ document.getElementById("btnReset").onclick = () => {
 document.querySelectorAll("[data-mode]").forEach(el => {
   el.onclick = () => {
     const m = el.dataset.mode;
-    if (m === "infer") start(Q.filter(q => q.infer), "අනුමාන ප්‍රශ්න පුහුණුව");
+    if (m === "infer") start(Q.filter(q => q.infer), "අනුමාන ප්‍රශ්න 50", {minutes:75});
     else if (m === "all") start(Q, "සම්පූර්ණ බැංකුව");
-    else if (m === "exam") start(shuffle(Q).slice(0, 40), "විභාග මාදිලිය — ප්‍රශ්න 40", true);
+    else if (m === "exam") start(shuffle(Q.filter(q => !q.infer)).slice(0, 40), "විභාග මාදිලිය — ප්‍රශ්න 40", {minutes:60, exam:true});
   };
 });
 
